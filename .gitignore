@@ -1,0 +1,4 @@
+/mcp2cli
+/dist/
+*.test
+.claude/

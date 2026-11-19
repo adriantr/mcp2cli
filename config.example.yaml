@@ -1,0 +1,37 @@
+# Copy to ~/.config/mcp2cli/config.yaml (or set MCP2CLI_CONFIG).
+# Secrets are references, never values, so this file is safe to commit.
+connectors:
+  github:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: keyring:github-pat   # mcp2cli secret set github-pat
+
+  linear:
+    url: https://mcp.linear.app/mcp
+    auth: oauth                                          # mcp2cli auth login linear
+
+  context7:
+    url: https://mcp.context7.com/mcp
+    headers:
+      CONTEXT7_API_KEY: "${CONTEXT7_API_KEY}"            # environment variable
+
+  stripe:
+    url: https://mcp.stripe.com
+    headers:
+      Authorization: "Bearer ${op://Dev/Stripe/secret key}"  # 1Password CLI
+
+  internal:
+    url: https://mcp.internal.example.com/mcp
+    headers:
+      Authorization: "Bearer ${cmd:gcloud auth print-identity-token}"
+    timeout: 120s
+
+  # Pre-registered OAuth app (servers without dynamic client registration):
+  # google:
+  #   url: https://example.com/mcp
+  #   oauth:
+  #     client_id: 1234.apps.googleusercontent.com
+  #     client_secret: keyring:google-client-secret
+  #     redirect_port: 8765
+  #     scopes: [openid, email]
